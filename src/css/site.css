@@ -1,0 +1,141 @@
+@font-face {
+	font-family: "Barlow Condensed";
+	src: url("../fonts/barlow-condensed-700.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	--ink: #191e21;
+	--gold: #ffb531;
+	--space: clamp(3rem, 6vw, 5.5rem);
+}
+
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: #faf9f5;
+	color: var(--ink);
+	font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+.wrap { width: min(88%, 72rem); margin-inline: auto; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+p { margin: 1rem 0 0; }
+.brand, h1, h2, h3 {
+	font: 700 1.8rem/1 "Barlow Condensed", Impact, sans-serif;
+	margin: 0;
+	text-transform: uppercase;
+}
+
+header, .hero, #contact, footer { background: var(--ink); color: white; }
+.bar, .brand, nav, .actions, .actions a, .label {
+	display: flex;
+	align-items: center;
+	gap: .8rem;
+}
+
+.bar { justify-content: space-between; padding-block: 1.4rem; flex-wrap: wrap; }
+.brand img { width: 1.5em; }
+nav { gap: 2rem; font-size: .95rem; font-weight: 600; }
+nav a, .actions a, address a { text-decoration: none; }
+
+.hero {
+	isolation: isolate;
+	position: relative;
+	padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.hero img, .hero::before {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+	object-position: 75% 43%;
+	z-index: -2;
+}
+
+.hero::before {
+	content: "";
+	background: linear-gradient(90deg, #101619f5, #101619ba 41%, #10161918 83%);
+	z-index: -1;
+}
+
+.label, address span {
+	margin: 0;
+	font-size: .8rem;
+	font-weight: 750;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+
+.label::before, h2::before {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: 4px;
+	background: var(--gold);
+}
+
+h1 { margin-top: 1.25rem; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .96; }
+.intro { font-size: clamp(1.125rem, 1.7vw, 1.4rem); }
+.actions { margin-top: 2rem; flex-wrap: wrap; }
+.actions a {
+	padding: .8rem 1.4rem;
+	border: 2px solid white;
+	border-radius: 4px;
+	font-size: 1rem;
+	font-weight: 700;
+	background: #191e2155;
+}
+
+.actions a:first-child { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.actions a:hover { background: white; border-color: white; color: var(--ink); }
+.actions a:focus-visible { outline-color: white; }
+.actions svg { width: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+.story, .projects, #contact { padding-block: var(--space); }
+.story, .grid { display: grid; align-items: center; }
+.story { grid-template-columns: 1fr 1fr; gap: var(--space); }
+.story img { order: -1; box-shadow: -10px 10px var(--gold); }
+h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+h2::before { margin-bottom: 1rem; }
+.story p, article p { color: #41474a; }
+.projects { border-top: 1px solid #d2d2cb; }
+.grid {
+	grid-template-columns: repeat(3, 1fr);
+	align-items: start;
+	gap: 2rem;
+	margin-top: 2.25rem;
+}
+
+article a { display: block; }
+article a:hover img { filter: brightness(1.12); }
+h3 { margin-top: 1.25rem; }
+article p { margin-top: .65rem; font-size: 1rem; }
+address { font-style: normal; font-weight: 600; }
+address span { display: block; color: var(--gold); margin-bottom: .35rem; }
+footer .bar { border-top: 1px solid #ffffff38; color: #ccd0d2; }
+
+@media (max-width: 800px) {
+	.story, .grid { grid-template-columns: 1fr; gap: 2rem; }
+	.story img { order: 0; }
+	.brand { font-size: min(6.8vw, 1.5rem); }
+	nav { gap: 1.2rem; }
+}
+
+@media (max-width: 640px) {
+	.bar { justify-content: center; padding-block: 1rem; }
+	nav { width: 100%; justify-content: center; gap: 2rem; font-size: .875rem; }
+	.hero { padding-block: 10rem 3rem; }
+	.hero img { object-position: 80% 50%; }
+	.hero::before { background: linear-gradient(#10161900 12%, #101619cc 38%, #101619f5); }
+	h1 { font-size: 10.5vw; }
+	.label { font-size: .69rem; }
+	.actions { gap: .55rem; }
+	.actions a { padding: .8rem .55rem; gap: .45rem; font-size: .9rem; }
+	footer .bar { flex-direction: column; gap: .25rem; }
+}

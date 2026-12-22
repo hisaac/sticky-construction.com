@@ -4,6 +4,8 @@
 
 [sticky-construction.com](http://sticky-construction.com) is the homepage of Sticky Construction, Inc., a commercial caulking company from Thompson, ND.
 
-This site was built using bits of templates from [Start Bootstrap](https://startbootstrap.com).
+Open `src/index.html` in a browser to preview the site. Netlify publishes `src/` directly without a build step.
 
-The header image was taken from [Wikimedia](https://commons.wikimedia.org/wiki/File:Turtle_Cove_Providenciales_Beach.jpg)
+The page uses local WebP photos and links to full-resolution project JPEGs. The crew and portrait photos come from `unused-images/men-at-work/boom-lift-24.jpg` and `unused-images/brent.jpg`.
+
+Barlow Condensed is served locally under the [SIL Open Font License](src/fonts/OFL.txt).
